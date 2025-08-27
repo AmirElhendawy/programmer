@@ -1,146 +1,143 @@
-
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>تسجيل الدخول</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login</title>
   <style>
     body {
-      background: linear-gradient(90deg, #e0e7ff, #c7d2fe);
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #1e293b;
       display: flex;
       justify-content: center;
       align-items: center;
       height: 100vh;
-      margin: 0;
-      padding: 10px;
-      box-sizing: border-box;
+      font-family: sans-serif;
     }
-    .login-container {
-      background: white;
-      border: 2px solid #3b82f6;
-      border-radius: 20px;
-      padding: 30px 40px;
-      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
-      width: 100%;
-      max-width: 400px;
+    .login-box {
+      background: #fff;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
       text-align: center;
-    }
-    .login-container h2 {
-      margin-bottom: 25px;
-      color: #1e40af;
-    }
-    label {
-      display: block;
-      text-align: right;
-      margin-bottom: 8px;
-      font-weight: bold;
-      color: #334155;
-    }
-    input[type="email"],
-    input[type="password"] {
       width: 100%;
+      max-width: 350px;
+    }
+    .login-box img {
+      width: 80px;
+      margin-bottom: 15px;
+    }
+    .input-group {
+      display: flex;
+      align-items: center;
+      background: #eee;
       padding: 10px;
-      border: 1.5px solid #3b82f6;
       border-radius: 10px;
-      margin-bottom: 20px;
-      font-size: 1rem;
-      outline: none;
-transition: border-color 0.3s;
-      text-align: right;
-      box-sizing: border-box;
+      margin-bottom: 10px;
     }
-    input[type="email"]:focus,
-    input[type="password"]:focus {
-      border-color: #1e40af;
+    .input-group i {
+      margin-right: 10px;
     }
-    button {
-      background-color: #3b82f6;
-      color: white;
-      font-weight: bold;
+    .input-group input {
       border: none;
-      padding: 12px 0;
-      width: 100%;
-      border-radius: 10px;
-      font-size: 1rem;
-      cursor: pointer;
-      transition: background-color 0.3s;
-    }
-    button:hover {
-      background-color: #1e40af;
+      outline: none;
+      background: transparent;
+      flex: 1;
     }
     .error {
       color: red;
-      font-size: 0.9rem;
-      margin-bottom: 15px;
-      min-height: 18px;
-      text-align: right;
+      font-size: 0.8rem;
+
+text-align: left;
+      margin-bottom: 8px;
     }
-
-
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #2c3eaa;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .forgot, .or-divider, .signup-btn {
+      margin-top: 15px;
+      font-size: 0.9rem;
+    }
+    .signup-btn {
+      display: inline-block;
+      padding: 10px 15px;
+      border: 1px solid #2c3eaa;
+      border-radius: 8px;
+      color: #2c3eaa;
+      text-decoration: none;
+    }
   </style>
 </head>
 <body>
-  <main class="login-container" role="main" aria-label="صفحة تسجيل الدخول">
-    <h2>تسجيل الدخول</h2>
-    <form id="loginForm" novalidate>
-      <label for="email">البريد الإلكتروني</label>
-      <input type="email" id="email" name="email" required placeholder="example@mail.com" />
-      <div class="error" id="emailError"></div>
 
-      <label for="password">كلمة المرور</label>
-      <input type="password" id="password" name="password" required placeholder="******" />
-      <div class="error" id="passwordError"></div>
+  <form class="login-box" id="loginForm">
+    <img src="assets/svg/logo.svg" alt="Programmer logo" />
+    <h2>Login</h2>
 
-      <button type="submit">دخول</button>
-    </form>
-  </main>
+    <div class="input-group">
+      <i>📧</i>
+      <input type="email" id="email" placeholder="Email address" />
+    </div>
+    <div class="error" id="emailError"></div>
 
+    <div class="input-group">
+      <i>🔒</i>
+      <input type="password" id="password" placeholder="Password" />
+    </div>
+    <div class="error" id="passwordError"></div>
+    
+<button type="submit">Log in →</button>
+<p>
+<a href="reset-password.html"
+class="Forgot password ?">Forgot password ?  </a>
+
+    <div class="or-divider">OR</div>
+    <a href="signup.html" class="signup-btn">sign up</a>
+</p>
+  </form>
   <script>
-
-const form = document.getElementById('loginForm');
-    const emailInput = document.getElementById('email');
+    const form = document.getElementById('loginForm');
+const emailInput = document.getElementById('email');
     const passwordInput = document.getElementById('password');
     const emailError = document.getElementById('emailError');
     const passwordError = document.getElementById('passwordError');
 
-    form.addEventListener('submit', (e) => {
+    form.addEventListener('submit', function (e) {
       e.preventDefault();
-
       let valid = true;
 
-      // تحقق من البريد الإلكتروني
-      const emailValue = emailInput.value.trim();
-      if (!emailValue) {
-        emailError.textContent = 'يرجى إدخال البريد الإلكتروني';
+      const email = emailInput.value.trim();
+      if (!email) {
+        emailError.textContent = 'Please enter your email';
         valid = false;
-      } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailValue)) {
-        emailError.textContent = 'صيغة البريد الإلكتروني غير صحيحة';
+      } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        emailError.textContent = 'Invalid email format';
         valid = false;
       } else {
         emailError.textContent = '';
       }
 
-      // تحقق من كلمة المرور
-      const passwordValue = passwordInput.value.trim();
-      if (!passwordValue) {
-        passwordError.textContent = 'يرجى إدخال كلمة المرور';
+      const password = passwordInput.value.trim();
+      if (!password) {
+        passwordError.textContent = 'Please enter your password';
         valid = false;
-      } else if (passwordValue.length < 8) {
-        passwordError.textContent = 'كلمة المرور يجب أن تكون 8 أحرف على الأقل';
+      } else if (password.length < 8) {
+        passwordError.textContent = 'Password must be at least 8 characters';
         valid = false;
       } else {
         passwordError.textContent = '';
       }
 
       if (valid) {
-        alert('تم تسجيل الدخول بنجاح ');
-window.location.href = "index.html"; 
+        alert('Login successful!');
+       window.location.href = "index.html"; 
       }
     });
   </script>
 </body>
-</html>
-
-
+</html> 
